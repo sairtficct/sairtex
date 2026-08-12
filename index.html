@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestro Tiempo Juntos ❤️</title>
+  <!-- Tu archivo de estilos externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- IMAGEN PRINCIPAL (Arriba del título) -->
+    <!-- Pon aquí la foto/GIF donde salgan Pompompurin y Macaroon juntos -->
+    <div class="character-header">
+      <img src="img/Pompompurin and macaroon♥.jpg" alt="Pompompurin y Macaroon sentados juntos en un aula, Pompompurin dibuja en un cuaderno mientras Macaroon mira sonriente; papel con garabatos ilegibles; ambiente escolar luminoso con decoración kawaii y tono alegre" class="header-gif">
+    </div>
+
+    <h1>Llevamos juntos...</h1>
+    <p class="subtitle"> ❤️</p>
+
+    <div class="counter">
+      <div class="box">
+        <span class="number" id="days">0</span>
+        <span class="label">Días</span>
+      </div>
+      <div class="box">
+        <span class="number" id="hours">0</span>
+        <span class="label">Horas</span>
+      </div>
+      <div class="box">
+        <span class="number" id="minutes">0</span>
+        <span class="label">Min.</span>
+      </div>
+      <div class="box">
+        <span class="number" id="seconds">0</span>
+        <span class="label">Seg.</span>
+      </div>
+    </div>
+
+    <div class="message">
+      <p>"Mi mundo paso del blanco y negro, al color, el dia que me elegiste como tu pareja..."</p>
+    </div>
+
+    <!-- IMÁGENES SECUNDARIAS (Abajo de la dedicatoria) -->
+    <!-- Una de Pompompurin a la izquierda y una de Macaroon a la derecha -->
+    <div class="footer-stickers">
+      <img src="img/pom2.png" alt="Pompompurin sentado y sonriendo con uniforme escolar, expresión alegre" class="sticker">
+      <span class="heart">❤️</span>
+      <img src="img/pom3.jpg" alt="Macaroon con lazo rosa y uniforme escolar, mirada dulce y feliz" class="sticker">
+    </div>
+  </div>
+
+  <script>
+    // ⚠️ Cambia esta fecha por el día y hora en que iniciaron su relación
+    // Formato: 'AAAA-MM-DDTHH:MM:SS'
+    const startDate = new Date('2024-11-29T15:29:00');
+
+    function updateCounter() {
+      const now = new Date();
+      const difference = now - startDate;
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((difference / 1000 / 60) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = hours;
+      document.getElementById('minutes').innerText = minutes;
+      document.getElementById('seconds').innerText = seconds;
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+  </script>
+</body>
+</html>
